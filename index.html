@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vulpalazzo</title>
+<title>Vulpalazzo: a casino game by Bottega Tesseract</title>
 <meta name="description" content="The slot machines are characters. Play slots, blackjack and craps in a casino that remembers how you play, and climb a ten-tier loyalty card whose perks are real and whose meaning is never printed on it. Anthro cast, made for grown-ups.">
-<meta name="theme-color" content="#120610">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#120610" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f1e6" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vulpalazzo">
 <meta property="og:title" content="Vulpalazzo">
@@ -14,7 +16,7 @@
 <meta property="og:image" content="https://vulpalazzo.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The gold Vulpalazzo fox mark beside the wordmark: A Bottega Systems game. The slot machines are characters. Coming to Steam.">
+<meta property="og:image:alt" content="The gold Vulpalazzo fox mark beside the wordmark, on deep plum: A Bottega Tesseract game. The slot machines are characters. Coming to Steam. vulpalazzo.com.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@vulpalazzo">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,233 +25,450 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
 <style>
-/* The game's own palette (scripts/ui/Palette.gd), and its lighting rule from
-   docs/ART.md: two lights and nothing else -- gold is the key, gem-ice the fill. */
+/* ======================================================================
+   TWO PALETTES ON ONE PAGE.
+   1. The game's own (scripts/ui/Palette.gd): velvet, gold key light, gem-ice fill.
+      Cinzel, Barlow. This leads. It also has a daylight (light) reading.
+   2. The studio's (bottega-tesseract.com): graphite, VFD cyan, dot-matrix amber, mono
+      type, and the shape language. Only the frame uses it: the top strip, the
+      credit chips, the map card and the footer. Red and green mean nothing in either.
+   Light is ivory, deep plum ink and deep gold (the game by daylight); the studio's frame
+   goes to its blueprint: paper-grey, near-black ink, deep teal and deep amber.
+   ====================================================================== */
 :root{
-  color-scheme:dark;
-  --void:#120610;      /* the darkest the game goes */
-  --well:#170c22;
-  --bar:#1e1030;       /* velvet */
-  --plate:#241436;
-  --plum:#452a63;      /* where light falls */
-  --gold:#f0d147;      /* the key light -- the only warm */
-  --gold-deep:#b8962a;
-  --rose:#c74a72;      /* fox-rose accent, sparingly, never for text */
-  --ice:#73ebff;       /* the fill -- the only cool */
-  --ink:#f2ecff;
-  --ink-dim:#b0a4bd;
-  --hair:rgba(240,209,71,.38);   /* plate_edge, the gold hairline */
+  color-scheme:dark light;
+  /* the game, night */
+  --void:#120610; --well:#170c22; --bar:#1e1030; --plate:#241436; --plum:#452a63;
+  --gold:#f0d147; --rose:#c74a72; --ice:#73ebff;
+  --ink:#f2ecff; --ink-dim:#b8acc6; --hair:rgba(240,209,71,.38); --hair-soft:rgba(240,209,71,.14);
+  --img-bg:#170c22;
+  /* the studio, film-table dark */
+  --b-ground:#0C0E0F; --b-mat:#15181A; --b-ink:#E7E9E4; --b-cyan:#6BF0D8; --b-amber:#FFB224;
+  --b-steel:#9AA6AE; --b-blue:#7FA3FF; --b-line:#2a3033; --b-bar:#050707; --b-rule:#6BF0D8;
   --display:"Cinzel",Georgia,"Times New Roman",serif;
   --body:"Barlow","Segoe UI",system-ui,sans-serif;
   --label:"Barlow Condensed","Arial Narrow","Segoe UI",sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    /* the game by daylight: ivory and ink, the gold goes deep */
+    --void:#f6f1e6; --well:#efe7d6; --bar:#e7dcc4;
+    --plum:#5a2f78; --gold:#7a5600; --ice:#0b6a86; --rose:#a8325b;
+    --ink:#2a1238; --ink-dim:#58446a; --hair:rgba(90,47,120,.38); --hair-soft:rgba(90,47,120,.15);
+    --img-bg:#e7dcc4;
+    /* the studio, blueprint */
+    --b-ground:#E9ECEA; --b-mat:#F6F7F5; --b-ink:#101314; --b-cyan:#0B6E66; --b-amber:#9A5B00;
+    --b-steel:#4b5860; --b-blue:#2447b8; --b-line:#b8c0bc; --b-bar:#E9ECEA; --b-rule:#0B6E66;
+  }
+}
+/* Night-only surfaces keep the night palette in both themes: the hero, the game's plates
+   and the studio's door strip (a VFD is always dark glass). */
+.hero,.plate,.doorstrip{
+  --void:#120610; --well:#170c22; --bar:#1e1030; --plate:#241436; --plum:#452a63;
+  --gold:#f0d147; --ice:#73ebff; --rose:#c74a72;
+  --ink:#f2ecff; --ink-dim:#b8acc6; --hair:rgba(240,209,71,.38); --hair-soft:rgba(240,209,71,.14);
 }
 *{box-sizing:border-box}
-html{background:var(--void)}
+html{background:var(--void);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--void);color:var(--ink-dim);
-  font:18px/1.65 var(--body);-webkit-font-smoothing:antialiased;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  font:18px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
 a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible,.chip:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:2px}
+a:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:2px}
 .skip{position:absolute;left:-9999px;top:0}
-.skip:focus{left:16px;top:16px;background:var(--gold);color:var(--void);padding:8px 14px;z-index:10}
+.skip:focus{left:16px;top:48px;background:#f0d147;color:#120610;padding:8px 14px;z-index:20}
 strong,b{color:var(--ink);font-weight:600}
+img{max-width:100%}
 .wrap{max-width:1080px;margin:0 auto;padding-inline:24px}
-/* the gallery: the renders are 8:3, the shape of the game's plates */
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-.gallery figure{margin:0}
-.hero-shot{margin:0;align-self:center}
-.hero-shot img{display:block;width:100%;height:auto;border:1px solid var(--hair);background:var(--well)}
-.hero-shot figcaption,.gallery figcaption{font-size:.86rem;color:var(--ink-dim);margin-top:8px}
-.fiction{font-size:.98rem;color:var(--ink);margin-top:14px}
-.parts{margin-top:22px}
-.parts .strips{display:grid;gap:14px}
-.parts img{display:block;width:100%;height:auto;border:1px solid var(--hair);background:var(--well)}
-.parts figure{margin:0}
-.rtp{margin-top:22px;max-width:520px}
-.gallery img{display:block;width:100%;height:auto;aspect-ratio:8/3;object-fit:cover;border:1px solid var(--hair);background:var(--well)}
-.gallery figure.wide{grid-column:1/-1}
-.gallery.sixteen img{aspect-ratio:16/9}
-.gallery.sixteen img.r83{aspect-ratio:8/3}
-.gallery-note{font-size:.92rem;color:var(--ink-dim);margin-top:14px}
-@media (max-width:720px){.gallery{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.wrap{padding-inline:18px}}
-.label{font-family:var(--label);font-weight:600;font-size:.84rem;letter-spacing:.2em;
+.label{font-family:var(--label);font-weight:600;font-size:.86rem;letter-spacing:.2em;
   text-transform:uppercase;color:var(--gold)}
 
-/* ---------- hero: the room, lit by one sconce ---------- */
-header.hero{position:relative;overflow:hidden;
-  background:
-    radial-gradient(900px 520px at 12% -8%, rgba(240,209,71,.20), transparent 62%),
-    radial-gradient(700px 420px at 100% 115%, rgba(115,235,255,.07), transparent 60%),
-    linear-gradient(180deg,var(--bar) 0%, var(--well) 70%, var(--void) 100%);
+/* ======================= SHAPES (the studio's vocabulary) ======================= */
+.shape{width:1.05em;height:1.05em;flex:none;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:2}
+.shape.dash{stroke-dasharray:3.4 2.6}
+.m-a{fill:none;stroke:var(--b-amber);stroke-width:2}
+.m-b{fill:none;stroke:var(--b-blue);stroke-width:2}
+.m-l{stroke:var(--b-steel);stroke-width:1.6}
+
+/* ======================= TOP STRIP: the studio's frame ======================= */
+.btbar{background:var(--b-bar);border-bottom:1px solid var(--b-rule);color:var(--b-steel);
+  font:700 .8rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:5}
+.btbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  max-width:1240px;min-height:44px}
+.btbar a{color:var(--b-cyan);text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;padding-inline:2px}
+.btbar a:hover{text-decoration:underline;text-underline-offset:6px}
+.btbar .crumbs{display:flex;align-items:center;gap:10px;min-width:0}
+.btbar .brand{color:var(--b-ink);letter-spacing:.2em}
+.btbar .brand svg{width:26px;height:26px}
+.btbar .here{color:var(--b-amber);white-space:nowrap}
+.btbar .sep{color:var(--b-steel)}
+.btbar .doors{display:flex;align-items:center;gap:6px 18px}
+.btbar .doors .studio{color:var(--b-amber)}
+@media (max-width:900px){.btbar .doors a.opt{display:none}}
+@media (max-width:560px){
+  .btbar{font-size:.72rem;letter-spacing:.1em}
+  .btbar .crumbs .sep,.btbar .here,.btbar .gm{display:none}
+  .btbar .brand{letter-spacing:.14em}
+}
+
+/* ======================= HERO: the room, lit by one sconce ======================= */
+.hero{position:relative;background:var(--void);color:var(--ink-dim);overflow:hidden;
   border-bottom:1px solid var(--hair)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);
-  gap:56px;align-items:center;padding-block:88px 84px}
-@media (max-width:880px){.hero .wrap{grid-template-columns:1fr;gap:40px;padding-block:56px}}
-.mark{width:58px;height:auto;display:block;margin-bottom:26px;
-  filter:drop-shadow(0 0 18px rgba(240,209,71,.35))}
+.hero-img{position:relative;height:clamp(300px,36vw,470px);background:var(--well)}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
+.hero-img::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(800px 380px at 10% 0%, rgba(240,209,71,.16), transparent 60%),
+    linear-gradient(180deg,rgba(18,6,16,.35) 0%,rgba(18,6,16,0) 28%,rgba(18,6,16,.78) 78%,#120610 100%)}
+.hero-img .cap{position:absolute;right:max(12px,calc((100% - 1080px)/2 + 24px));top:14px;z-index:2;
+  font:700 .7rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#E7E9E4;
+  background:rgba(5,7,7,.78);border:1px solid #2a3033;padding:6px 9px;max-width:calc(100% - 24px);
+  display:flex;gap:8px;align-items:center}
+.hero-body{position:relative;z-index:1;margin-top:calc(-1 * clamp(110px,15vw,200px));
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:44px;align-items:end;
+  padding-bottom:60px}
+@media (max-width:860px){.hero-body{grid-template-columns:1fr;gap:30px;padding-bottom:44px}}
+.mark{width:50px;height:auto;display:block;margin-bottom:18px;filter:drop-shadow(0 0 18px rgba(240,209,71,.4))}
+.byline{display:inline-flex;align-items:center;gap:10px;color:var(--gold)}
+.byline a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.byline a:hover .bt{text-decoration:underline;text-underline-offset:5px}
+.byline svg{width:20px;height:20px}
 h1{font-family:var(--display);font-weight:700;color:var(--ink);margin:12px 0 0;
-  font-size:clamp(2.6rem,7.2vw,5rem);line-height:1;letter-spacing:.06em}
-.lede{margin:22px 0 0;max-width:36ch;font-size:clamp(1.12rem,2.2vw,1.32rem);
-  line-height:1.55;color:var(--ink)}
-.row{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin-top:32px}
-/* A status, not a button: nothing to click until the Steam page exists. When it
-   does, this becomes the wishlist link and earns the filled-button treatment. */
-.soon{font-family:var(--label);font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-  font-size:.95rem;color:var(--gold);display:inline-flex;align-items:center;gap:10px;
-  padding-right:10px}
-.soon::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);
-  box-shadow:0 0 10px rgba(240,209,71,.6)}
-.chip{font-family:var(--label);font-weight:500;letter-spacing:.08em;font-size:.98rem;
-  color:var(--ink);text-decoration:none;padding:9px 16px;border:1px solid var(--hair);
-  border-radius:2px;background:rgba(36,20,54,.55)}
+  font-size:clamp(2.7rem,8.4vw,5.2rem);line-height:1;letter-spacing:.05em;
+  text-shadow:0 2px 30px rgba(0,0,0,.6);overflow-wrap:anywhere}
+.lede{margin:20px 0 0;max-width:38ch;font-size:clamp(1.12rem,2.3vw,1.32rem);line-height:1.55;color:var(--ink)}
+.fiction{font-size:.96rem;color:var(--ink-dim);margin:14px 0 0;max-width:52ch}
+.row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:26px}
+.chip{font-family:var(--label);font-weight:500;letter-spacing:.08em;font-size:1rem;color:var(--ink);
+  text-decoration:none;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;
+  border:1px solid var(--hair);border-radius:2px;background:rgba(36,20,54,.6)}
 .chip:hover{border-color:var(--gold);color:var(--gold)}
 
-/* the plate: the game's own panel -- plum light falling on velvet, gold hairline */
+/* the glance plate: the game's own panel, plum light falling on velvet, a gold hairline */
 .plate{background:linear-gradient(180deg,var(--plum) 0%,var(--plate) 38%,var(--bar) 100%);
-  border:1px solid var(--hair);border-radius:4px;padding:30px 30px 26px;position:relative;
-  box-shadow:0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(240,209,71,.25)}
+  border:1px solid var(--hair);border-radius:4px;padding:26px 28px 24px;position:relative;
+  box-shadow:0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(240,209,71,.25);color:var(--ink-dim)}
+/* the work record: plain-words fact sheet, one row per question a visitor has */
+.record{margin:14px 0 0;display:grid;gap:0}
+.record>div{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:4px 14px;padding:10px 0;
+  border-top:1px solid var(--hair-soft);align-items:baseline}
+.record>div:first-child{border-top:0;padding-top:4px}
+.record dt{font-family:var(--label);font-weight:600;font-size:.84rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.record dd{margin:0;font-size:1rem;line-height:1.42;color:var(--ink)}
+.record dd small{display:block;color:var(--ink-dim);font-size:.9rem;margin-top:2px}
+/* a status, never a button: dashed outline, no hover, no pointer. The first line becomes the
+   wishlist link, and earns the filled gold button, the day the Steam page exists. */
+.statuschip{display:inline-block;font-family:var(--label);font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);border:1px dashed var(--gold);padding:5px 12px;cursor:default;font-size:1rem;line-height:1.2}
 .plate .figure{font-family:var(--display);font-weight:700;color:var(--gold);
   font-size:clamp(3.2rem,8vw,4.6rem);line-height:1;letter-spacing:.01em;margin:14px 0 6px;
   font-variant-numeric:lining-nums tabular-nums;text-shadow:0 0 24px rgba(240,209,71,.25)}
-.plate .what{font-family:var(--label);font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ink);font-size:.98rem}
+.plate .what{font-family:var(--label);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-size:.98rem}
 .plate p{margin:14px 0 0;font-size:.98rem;line-height:1.55}
 .plate .verdict{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);
   font-family:var(--display);color:var(--ink);font-size:1.12rem;letter-spacing:.02em}
 
-/* ---------- the body ---------- */
-main{padding-block:24px 40px}
-section{padding-block:56px;border-bottom:1px solid rgba(240,209,71,.12)}
+/* ======================= BODY ======================= */
+section{padding-block:60px;border-bottom:1px solid var(--hair-soft)}
 section:last-of-type{border-bottom:0}
-.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:start}
-@media (max-width:820px){.two{grid-template-columns:1fr;gap:14px}}
 h2{font-family:var(--display);font-weight:600;color:var(--ink);margin:10px 0 0;
-  font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:.02em;text-wrap:balance}
+  font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.15;letter-spacing:.02em;text-wrap:balance}
+h3,h2.h3{font-family:var(--display);font-weight:600;color:var(--ink);margin:10px 0 0;font-size:1.28rem;line-height:1.25;letter-spacing:.02em}
 .copy p{margin:0 0 16px;max-width:62ch}
 .copy p:last-child{margin-bottom:0}
+.sechead{max-width:48rem}
+.sechead .copy{margin-top:16px}
+
+/* three short cards: the floor, the card, the deal */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.cardx{background:linear-gradient(180deg,var(--bar),var(--well));border:1px solid var(--hair);
+  border-top:2px solid var(--gold);border-radius:3px;padding:26px 26px 28px}
+.cardx p{margin:12px 0 0;font-size:1rem;line-height:1.6}
+.cardx p.second{margin-top:10px}
+@media (prefers-color-scheme:light){.cardx{background:linear-gradient(180deg,#fbf7ee,var(--well))}}
+
+/* credit chips: the studio's honesty labels, in the studio's own mono type and shapes */
+.credit{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:20px;
+  font:.78rem/1.45 var(--mono);letter-spacing:.04em;color:var(--b-steel)}
+.credit .tag{display:inline-flex;align-items:center;gap:8px;color:var(--b-ink);font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;border:1px solid var(--b-line);background:var(--b-mat);padding:6px 10px}
+.credit .tag svg{color:var(--b-cyan);width:1.2em;height:1.2em}
+.credit a{color:var(--b-cyan);text-underline-offset:4px;white-space:nowrap}
+.credit .wip{flex:1 1 34ch;min-width:0}
+.credit .tag{flex:none}
+@media (max-width:640px){.credit .wip{flex-basis:100%;order:3}.credit a{order:2}}
+@media (prefers-color-scheme:light){.credit .tag{background:#fffdf8}.btfoot::before{opacity:.02}}
+.credit a,.contact a{display:inline-flex;align-items:center;min-height:44px}
+/* numbered plates: the label row carries its credit chip */
+.platehead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.platehead .credit{margin:0}
+.shape.tw{width:2.1em}
+.credit .tag svg.tw{width:2.5em}
+
+/* galleries: the renders are 8:3, the shape of the game's plates */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:8/3;object-fit:cover;
+  border:1px solid var(--hair);background:var(--img-bg)}
+.gallery figure.wide{grid-column:1/-1}
+.gallery.sixteen img{aspect-ratio:16/9}
+.gallery.sixteen img.r83{aspect-ratio:8/3}
+@media (max-width:720px){
+  .gallery{grid-template-columns:minmax(0,1fr)}
+  .gallery img.r83{aspect-ratio:2/1}
+}
+.night{background:linear-gradient(180deg,var(--well),var(--void));border-block:1px solid var(--hair)}
+
+/* the cabinet */
+.cab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center;margin-top:30px}
+@media (max-width:860px){.cab{grid-template-columns:1fr;gap:28px}}
+.cab figure{margin:0}
+.cab img,.strips img{display:block;width:100%;height:auto;border:1px solid var(--hair);background:var(--img-bg)}
+.cab figcaption,.strips figcaption{font-size:.88rem;color:var(--ink-dim);margin-top:8px}
+.strips{display:grid;gap:14px;margin-top:30px;max-width:900px}
+.strips figure{margin:0}
+
+/* what you do: a bill of fare */
+ul.play{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+@media (max-width:820px){ul.play{grid-template-columns:minmax(0,1fr)}}
+ul.play li{padding:16px 0 16px 30px;position:relative;border-top:1px solid var(--hair-soft);color:var(--ink)}
+ul.play li::before{content:"";position:absolute;left:4px;top:1.5em;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+ul.play li.later{color:var(--ink-dim)}
+ul.play li.later::before{background:none;border:2px solid var(--gold);width:10px;height:10px;left:3px}
+ul.play li.later .tag{font:600 .78rem var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-left:8px}
 
 /* the one first-person voice on the page */
 .note{background:var(--well);border:1px solid var(--hair);border-left:3px solid var(--gold);
-  border-radius:0 4px 4px 0;padding:26px 28px}
-.note p{color:var(--ink);font-size:1.08rem}
-.note .sign{font-family:var(--label);letter-spacing:.14em;text-transform:uppercase;
-  font-size:.84rem;color:var(--ink-dim);margin-top:18px}
-
-ul.play{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:62ch}
-ul.play li{padding-left:28px;position:relative}
-ul.play li::before{content:"";position:absolute;left:4px;top:.72em;width:9px;height:9px;
-  background:var(--gold);transform:rotate(45deg)}
-ul.play .later{color:var(--ink-dim)}
-
-/* screenshots: hidden until real ones exist (see README) */
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:28px}
-.shots figure{margin:0;border:1px solid var(--hair);border-radius:3px;overflow:hidden;background:var(--well)}
-.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  border-radius:0 4px 4px 0;padding:28px 30px;margin-top:28px;max-width:52rem}
+.note p{color:var(--ink);font-size:1.08rem;margin:0 0 16px;max-width:62ch}
+.note .sign{font-family:var(--label);letter-spacing:.14em;text-transform:uppercase;font-size:.86rem;color:var(--ink-dim);margin-top:18px}
+@media (max-width:520px){.note{padding:22px 20px}}
 
 .adult{display:flex;gap:18px;align-items:flex-start;max-width:70ch}
+@media (max-width:520px){.adult{flex-direction:column;gap:14px}}
 .badge{flex:none;font-family:var(--label);font-weight:600;font-size:1.05rem;letter-spacing:.08em;
   color:var(--ink);border:2px solid var(--rose);border-radius:3px;padding:6px 10px;line-height:1}
 
-footer{border-top:1px solid var(--hair);background:var(--well);padding-block:40px 48px;font-size:.92rem}
-footer .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px}
-@media (max-width:780px){footer .grid{grid-template-columns:1fr;gap:28px}}
-footer p{margin:0 0 12px;max-width:66ch}
-footer .contact{display:flex;flex-direction:column;gap:6px}
-footer .small{color:#8f829d;font-size:.84rem;margin-top:20px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ======================= FOOTER: the studio's frame ======================= */
+.studio-band{background:var(--b-mat);border-top:1px solid var(--hair);color:var(--b-steel);font-family:var(--mono)}
+.studio-band .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr) auto;gap:20px 36px;align-items:center;padding-block:34px}
+@media (max-width:860px){.studio-band .wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:28px}}
+/* the map card: a corner of the studio's map, with this game's diamond tied to STUDIO */
+.minimap{display:block;text-decoration:none;color:var(--b-steel);border:1px solid var(--b-line);background:var(--b-ground);padding:10px 10px 6px}
+.minimap:hover{border-color:var(--b-amber)}
+.minimap:focus-visible{outline:2px solid var(--b-cyan);outline-offset:3px}
+.minimap svg{display:block;width:100%;height:auto}
+.minimap figcaption,.minimap .mmcap{display:block;font:.76rem/1.45 var(--mono);letter-spacing:.03em;color:var(--b-steel);padding:6px 2px 8px}
+.mm .reg{font:700 11px var(--mono);letter-spacing:.16em;fill:var(--b-steel)}
+.mm .lab{font:700 12px var(--mono);letter-spacing:.08em;fill:var(--b-amber)}
+.mm .dim{fill:none;stroke:var(--b-steel);stroke-width:1.5;opacity:.7}
+.mm .st-d{fill:rgba(255,178,36,.12);stroke:var(--b-amber);stroke-width:2.6}
+.mm .vp-d{fill:rgba(240,209,71,.3);stroke:var(--gold-lit,#f0d147);stroke-width:2.4}
+.mm .tie{stroke:var(--b-amber);stroke-width:1.8}
+.mm .vl{font:700 12px var(--mono);letter-spacing:.06em;fill:var(--b-ink)}
+.mm .vv{font:700 13px var(--mono);fill:var(--b-ink)}
+@media (prefers-color-scheme:light){.mm .vp-d{fill:rgba(122,86,0,.22);stroke:#7a5600}}
+@supports (animation-timeline:view()){
+  /* the three pieces light in turn as the card scrolls in; all done once it is fully on screen */
+  .mm .a1{animation:mmIn linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  .mm .a2{animation:mmDraw linear both;animation-timeline:view();animation-range:entry 20% entry 80%}
+  .mm .a3{animation:mmIn linear both;animation-timeline:view();animation-range:entry 45% entry 100%}
+  .mm .tie{stroke-dasharray:80}
+}
+@keyframes mmIn{from{opacity:0}}
+@keyframes mmDraw{from{stroke-dashoffset:80;opacity:.3}to{stroke-dashoffset:0}}
+.studio-band p{margin:0;font:1rem/1.55 var(--body);color:var(--b-ink);max-width:56ch}
+.studio-band p .k{display:block;font:700 .78rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--b-steel);margin-bottom:6px}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 16px;
+  border:1px solid var(--b-amber);color:var(--b-amber);text-decoration:none;
+  font:700 .85rem var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.go:hover{background:var(--b-amber);color:#0C0E0F}
+
+.doorstrip{background:#050707;border-block:1px solid #6BF0D8;font:700 .88rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.doorstrip .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;padding-block:6px}
+.doorstrip a{color:#6BF0D8;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;
+  padding:6px 12px;border:1px solid transparent}
+.doorstrip a:hover{border-color:#6BF0D8}
+.doorstrip a.studio{color:#FFB224;border-color:#FFB224}
+.doorstrip a.studio:hover,.doorstrip a.map:hover{background:#FFB224;color:#0C0E0F}
+.doorstrip a.map{color:#FFB224;border-color:#FFB224}
+.doorstrip .here{color:#F0D147;font-size:.78rem;letter-spacing:.14em;padding:6px 12px;border:1px dashed #F0D147;min-height:44px;display:inline-flex;align-items:center}
+.doorstrip .zoom{color:#9AA6AE;font-size:.72rem;letter-spacing:.2em}
+@media (max-width:560px){.doorstrip{font-size:.74rem;letter-spacing:.06em}.doorstrip .wrap{gap:0 2px;padding-inline:8px}.doorstrip a{padding-inline:8px}.doorstrip .here{font-size:.7rem;letter-spacing:.08em;padding-inline:8px}.doorstrip .zoom{flex-basis:100%;text-align:center;margin-top:4px}.btgrid{padding-block:32px 18px!important}.btfoot .btgrid{gap:26px!important}}
+
+.btfoot{background:var(--b-ground);color:var(--b-steel);font-size:.95rem;position:relative}
+.btfoot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;color:var(--b-ink);
+  background-image:repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 3px)}
+.btfoot .wrap{position:relative}
+.btgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;padding-block:44px 28px}
+@media (max-width:820px){.btgrid{grid-template-columns:1fr;gap:34px}}
+.btfoot h2{font:700 1rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--b-cyan);margin:0 0 14px}
+.btfoot p{margin:0 0 12px;max-width:66ch;color:var(--b-steel)}
+.btfoot strong{color:var(--b-ink)}
+.btfoot a{color:var(--b-cyan);text-underline-offset:4px}
+.btfoot .small{font-size:.86rem;margin-top:-2px}
+.keylist svg.tw{width:42px}
+/* process strip: filled square = used, hollow = not yet. Shape and word, never colour alone. */
+.process{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 10px;font:.82rem var(--mono)}
+.process li{border:1px solid var(--b-line);padding:6px 10px;color:var(--b-steel);display:inline-flex;gap:8px;align-items:baseline}
+.process li.on{border-color:var(--b-cyan);color:var(--b-cyan)}
+.process li.on::before{content:"\25A0"}
+.process li.off::before{content:"\25A1"}
+.process li.off{border-style:dashed}
+.process li.off b{color:var(--b-amber)}
+.keylist{list-style:none;margin:0;padding:0;display:grid;gap:10px;font:.86rem/1.4 var(--mono)}
+.keylist li{display:flex;gap:12px;align-items:flex-start;color:var(--b-steel)}
+.keylist svg{width:22px;height:22px;color:var(--b-ink);margin-top:-1px}
+.keylist b{color:var(--b-ink);font-weight:700}
+.contact{display:flex;flex-direction:column;gap:6px;margin-top:26px;overflow-wrap:anywhere}
+.contact span{color:var(--b-steel)}
+.btbase{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;
+  border-top:1px solid var(--b-line);padding-block:20px 34px;font:.8rem/1.5 var(--mono);color:var(--b-steel)}
+.btbase span{display:inline-flex;align-items:center;gap:10px}
+.btbase svg{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the game</a>
 
-<header class="hero">
+<!-- Shared vocabulary, drawn once. Triangle = art (point down = 3D or sound, point up = 2D),
+     circle = writing, diamond = the studio; a dashed outline = by Claude. Same rules as
+     bottega-tesseract.com. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="s-tri-down" viewBox="0 0 24 24"><polygon points="3,5 21,5 12,21" stroke-linejoin="round"/></symbol>
+  <symbol id="s-tri-up" viewBox="0 0 24 24"><polygon points="12,3 21,19 3,19" stroke-linejoin="round"/></symbol>
+  <symbol id="s-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></symbol>
+  <symbol id="s-diamond" viewBox="0 0 24 24"><polygon points="12,2.5 21.5,12 12,21.5 2.5,12" stroke-linejoin="round"/></symbol>
+  <!-- made together with AI: a tether (two lines) to a small dashed twin, as on the studio's map -->
+  <symbol id="s-tri-twin" viewBox="0 0 42 22">
+    <polygon points="3,4 17,4 10,18" stroke-linejoin="round"/>
+    <line x1="20" y1="9" x2="28" y2="9"/><line x1="20" y1="12.5" x2="28" y2="12.5"/>
+    <polygon points="30,7.5 39,7.5 34.5,15.5" stroke-linejoin="round" stroke-dasharray="2.4 1.8" stroke-width="1.8"/>
+  </symbol>
+  <!-- the Bottega Tesseract mark: two cubes joined corner to corner -->
+  <symbol id="bt-mark" viewBox="0 0 32 32">
+    <line class="m-l" x1="3" y1="11" x2="9" y2="3"/><line class="m-l" x1="21" y1="11" x2="27" y2="3"/>
+    <line class="m-l" x1="3" y1="29" x2="9" y2="21"/><line class="m-l" x1="21" y1="29" x2="27" y2="21"/>
+    <rect class="m-b" x="9" y="3" width="18" height="18"/>
+    <rect class="m-a" x="3" y="11" width="18" height="18"/>
+  </symbol>
+</svg>
+
+<!-- THE STUDIO'S STRIP. Links out to bottega-tesseract.com, and the studio's pages for this
+     game link back here (the game is listed under the studio's Games). -->
+<div class="btbar">
   <div class="wrap">
+    <nav class="crumbs" aria-label="Bottega Tesseract, the studio">
+      <a class="brand" href="https://bottega-tesseract.com/"><svg aria-hidden="true"><use href="#bt-mark"/></svg>Bottega Tesseract</a>
+      <span class="sep gm" aria-hidden="true">/</span>
+      <a class="gm" href="https://bottega-tesseract.com/studio/">Games</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="here" aria-current="page">Vulpalazzo</span>
+    </nav>
+    <nav class="doors" aria-label="Bottega Tesseract pages">
+      <a class="opt" href="https://bottega-tesseract.com/art/">Arte</a>
+      <a class="opt" href="https://bottega-tesseract.com/works/">Scritti</a>
+      <a class="studio" href="https://bottega-tesseract.com/studio/"><svg class="shape" aria-hidden="true"><use href="#s-diamond"/></svg>Studio</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-img">
+    <img src="img/vulp_entrance.jpg" width="1600" height="600" fetchpriority="high"
+      alt="The casino's covered entrance at blue hour: a deep canopy studded with lights over stone columns on red granite bases, a glowing doorway into the casino, a fountain with arcing jets at left and a clipped boxwood ball on the brick paving.">
+    <div class="cap"><svg class="shape dash" aria-hidden="true" style="color:#6BF0D8"><use href="#s-tri-down"/></svg>3D render by Claude &middot; work in progress</div>
+  </div>
+  <div class="wrap hero-body">
     <div>
       <!-- The fox mark, drawn from the same 14 points as scripts/ui/VulpMark.gd. -->
       <svg class="mark" viewBox="0 0 758.6 1000" role="img" aria-label="Vulpalazzo fox mark">
         <polygon fill="#f0d147" points="0,0 57.6,436.3 379.8,1000 701,436.3 758.6,0 480.6,322.3 445.2,461.8 666.7,210.4 621.3,435.2 379.8,871.5 137.3,435.2 91.9,210.4 313.4,461.8 278,322.3"/>
       </svg>
-      <div class="label">A Bottega Systems game</div>
+      <div class="label byline"><a href="https://bottega-tesseract.com/studio/"><svg aria-hidden="true"><use href="#bt-mark"/></svg><span>A <span class="bt">Bottega Tesseract</span> game</span></a></div>
       <h1>Vulpalazzo</h1>
       <p class="lede">The slot machines are characters. Play slots, blackjack and craps in a
       casino that remembers how you play, and climb a ten-tier loyalty card whose perks are
       real and whose meaning is never printed on it. Anthro cast, made for grown-ups.</p>
       <p class="fiction">The gambling is simulated, with a fictional currency you can't buy or cash out.</p>
       <div class="row">
-        <span class="soon">Coming to Steam</span>
         <a class="chip" href="https://bsky.app/profile/vulpalazzo.com" rel="me noopener">Bluesky</a>
         <a class="chip" href="https://x.com/vulpalazzo" rel="me noopener">X</a>
         <a class="chip" href="mailto:press@vulpalazzo.com">press@vulpalazzo.com</a>
       </div>
     </div>
-
-      <!-- The hero leads with the game, not a number (the Owner, 2026-09-30: leading with
-           the RTP made a friend think this was a real-money casino). Placeholder reel art on
-           this frame from the 2026-09-28 playtest; swapped when new screenshots land.
-           2026-10-03: the game's own plate harness at 2560 x 1440 (JB_PLATE), cropped to the
-           cabinet, with pack 3's fruit (generated, unpassed: the caption says so). -->
-      <figure class="hero-shot">
-        <img src="img/classic_floor.jpg" width="1600" height="1169"
-          alt="A three-reel slot machine in 3D. Its reels show cherries, lemons, an orange, a bell and a gold coin, with the middle row lit. Glowing teal dot-matrix displays show the credits, bet and win, a column of jackpot meters climbs its left side, and a row of chunky lit buttons, a yellow SPIN among them, runs along its deck. A small capybara in a top hat sits on the ledge.">
-        <figcaption>Classic, on the floor. Work in progress: modelled in 3D with AI tools, and its fruit art hasn't had its human pass yet.</figcaption>
-      </figure>
+    <!-- A status, not a button: nothing to click until the Steam page exists. -->
+    <aside class="plate" aria-labelledby="h-glance">
+      <div class="label" id="h-glance">At a glance</div>
+      <dl class="record">
+        <div><dt>Status</dt><dd><span class="statuschip">Coming to Steam</span><small>Not on sale yet.</small></dd></div>
+        <div><dt>Work</dt><dd>A furry casino visual novel: slots and blackjack, with craps later, and a ten-tier loyalty card.</dd></div>
+        <div><dt>Rating</dt><dd>Mature: suggestive, never explicit.<small>Light sexual themes, simulated gambling and drug references.</small></dd></div>
+        <div><dt>Money</dt><dd>You buy the game once. Nothing to buy again.<small>The gambling uses a fictional currency.</small></dd></div>
+        <div><dt>Art</dt><dd>AI-assisted, and a person has the final say.<small>The human hand pass is owed before release.</small></dd></div>
+      </dl>
+    </aside>
   </div>
 </header>
 
 <main id="main">
-  <div class="wrap">
 
-    <!-- THE DUN: the lab's Strip pass (milestone 2, 2026-10-02), on the page 2026-10-03.
-         The words are the 2026-09-29 post's (the game repo's
-         docs/social/queue/2026-09-29-bluesky-brindle-flats-lab.md) plus one sentence of the
-         Eye's about the neighbours. Renders only, modelled with AI tools on real USGS
-         terrain: no image generation in these frames. -->
-    <section aria-labelledby="h-dun">
-      <div class="label">The Dun</div>
-      <h2 id="h-dun">Why our casino faces east</h2>
-      <div class="copy">
-        <p>On the real terrain, the sun drops behind the western range 18 minutes before
-        sunset. Dusk arrivals see the Vulp against the last light, and the morning after, its
-        front takes the first sun. The Strip around it has nine neighbours, and none of them is
-        a real casino.</p>
+  <section aria-labelledby="h-machines">
+    <div class="wrap">
+      <div class="cards">
+        <div class="cardx">
+          <div class="label">The floor</div>
+          <h2 class="h3" id="h-machines">The machines are people</h2>
+          <p>Every machine on the floor belongs to somebody. Ruby runs the Deluxe. The County
+          Fair cabinet came in off a truck. They have opinions about how you play, and they are
+          not shy about them.</p>
+          <p class="second">You are not pulling a lever for money that does not exist. You are pulling it
+          because it is how she talks to you.</p>
+        </div>
+        <div class="cardx">
+          <div class="label">The card</div>
+          <h2 class="h3">A casino that keeps a file on you</h2>
+          <p>The loyalty card has ten tiers and the perks are literal — valet, a room rate,
+          lounge access, a line you no longer wait in. It never tells you what it means. It does
+          not have to. Everyone in the building treats you differently once you have one.</p>
+        </div>
+        <div class="cardx">
+          <div class="label">The deal</div>
+          <h2 class="h3">The house has already been paid</h2>
+          <p>You bought the game. That is the entire transaction. There is no second currency,
+          no energy timer, no ad break and nothing to buy again, ever.</p>
+          <p class="second">Which is why we can do something no free-to-play slot can afford to: publish the
+          real numbers, like the one below.</p>
+        </div>
       </div>
-      <div class="gallery">
-        <figure class="wide"><img src="img/dun_vulp_dusk.jpg" width="1600" height="600" loading="lazy"
-          alt="The Vulp's hotel tower at dusk, dark against a peach glow on the horizon, between lit neighbouring hotels, with palm silhouettes and red tail lights on the street below."></figure>
-        <figure><img src="img/dun_morning_after.jpg" width="1600" height="600" loading="lazy"
-          alt="The same tower the morning after under a clear blue sky, seen past a tall sandstone pillar and palms, with a low mission-style building and a small bell tower at right."></figure>
-        <figure><img src="img/dun_strip_dusk.jpg" width="1600" height="600" loading="lazy"
-          alt="The Strip at dusk from the median: a wide boulevard of traffic under date palms and lamp posts, lit hotel towers on both sides, and red tail lights running to the horizon."></figure>
-        <figure class="wide"><img src="img/dun_interchange.jpg" width="1600" height="600" loading="lazy"
-          alt="The Strip from the air at dusk: a freeway interchange in the foreground, and resort towers of many different shapes lit along the boulevard, with mountains behind."></figure>
-        <figure class="wide"><img src="img/dun_east_ridge.jpg" width="1600" height="600" loading="lazy"
-          alt="The whole city from the eastern ridge at sunset: a grid of houses stretching for miles to a thin line of resort towers, with the sun sitting just above the western range."></figure>
-      </div>
-      <p class="gallery-note">Work in progress: modelled in 3D with AI tools on real USGS terrain,
-      before its human pass. No image generation. Elevation data available from the U.S.
-      Geological Survey, National Geospatial Program.</p>
-    </section>
+    </div>
+  </section>
 
-    <!-- THE VULP: renders from the lab's 3D build (run 3, 2026-10-02: the exterior, the
-         trees, the photo textures), picked by the Eye and approved by the Owner on preview.
-         The bar is run 2's social render from the Owner's own camera (2026-10-01); run 3
-         left the bar unchanged. Modelled with AI tools and not yet given the human pass, so
-         the note says so (BARKER.md rule 3). The machines' screens show the game's current
-         symbol art, so this note never claims "no image generation". -->
-    <section aria-labelledby="h-inside">
-      <div class="label">The Vulp</div>
-      <h2 id="h-inside">One building, built once</h2>
-      <div class="copy">
-        <p>We built the Vulp once, in 3D, inside and out, and every scene in the game is a
-        camera on it. You pull in off the boulevard under the porte-cochère. Inside, slots sit
-        in warm pools of light, every table is lit from both ends, and each part of the floor
-        has its own family of chandeliers.</p>
+  <!-- THE VULP: renders from the lab's 3D build (run 3, 2026-10-02), picked by the Eye and
+       approved by the Owner on preview. The entrance is the hero. Modelled with AI tools and
+       not yet given the human pass, so the note says so (BARKER.md rule 3). The machines'
+       screens show the game's current symbol art, so this note never claims "no image
+       generation". The studio lists this set as p61. -->
+  <section aria-labelledby="h-inside">
+    <div class="wrap">
+      <div class="sechead">
+        <div class="platehead"><span class="label">Plate 01 &middot; The Vulp</span>
+          <span class="credit"><span class="tag"><svg class="shape dash" aria-hidden="true"><use href="#s-tri-down"/></svg>by Claude</span></span></div>
+        <h2 id="h-inside">One building, built once</h2>
+        <div class="copy">
+          <p>We built the Vulp once, in 3D, inside and out, and every scene in the game is a
+          camera on it. You pull in off the boulevard under the porte-cochère. Inside, slots sit
+          in warm pools of light, every table is lit from both ends, and each part of the floor
+          has its own family of chandeliers.</p>
+        </div>
       </div>
       <div class="gallery sixteen">
-        <figure class="wide"><img class="r83" src="img/vulp_entrance.jpg" width="1600" height="600" loading="lazy"
-          alt="The casino's covered entrance at blue hour: a deep canopy studded with lights over stone columns on red granite bases, a glowing doorway into the casino, a fountain with arcing jets at left and a clipped boxwood ball on the brick paving."></figure>
         <figure><img class="r83" src="img/vulp_boulevard.jpg" width="1600" height="600" loading="lazy"
           alt="A wide, empty boulevard at blue hour, lined with leafy street trees and lamp posts. A long, low stone building sits beside it, with the dark tower of the hotel rising behind."></figure>
         <figure><img class="r83" src="img/vulp_courtyard.jpg" width="1600" height="600" loading="lazy"
@@ -265,75 +484,117 @@ footer .small{color:#8f829d;font-size:.84rem;margin-top:20px}
         <figure class="wide"><img class="r83" src="img/vulp_floor.jpg" width="1600" height="600" loading="lazy"
           alt="The whole casino floor seen from above with the roof off: the brass-ribbed column and round bar at the centre, rows of slot machines set at angles in every direction, table games at right, and walkways lit by pools of light."></figure>
       </div>
-      <p class="gallery-note">Work in progress: modelled in 3D with AI tools, before its human
-      pass. Many of its surfaces are textures made from the developer's own photographs.</p>
-    </section>
-
-    <!-- THE CABINET: the diegetic interface, and the real numbers inside it (the Owner,
-         2026-09-30). The RTP is Classic's `documented_rtp` in the game repo's
-         data/machines/floor_classic.json (0.9646 on 2026-09-30), measured by rtp_sim at
-         N = 400,000, which CI re-runs weekly (Mondays). Re-read all three before editing. -->
-    <section aria-labelledby="h-cabinet">
-      <div class="label">The cabinet</div>
-      <h2 id="h-cabinet">The machine is the interface</h2>
-      <div class="copy">
-        <p>Almost nothing floats over the game. The credits, the bet and the win are on the
-        machine's own display, and the jackpot ladder climbs the side of the cabinet. Every
-        button, lens and lamp is modelled and lit in 3D, the way a real cabinet is built.</p>
+      <div class="credit">
+        <span class="wip">3D renders, work in progress, before their human pass. Many surfaces are textures made from the developer's own photographs.</span>
+        <a href="https://bottega-tesseract.com/w/p61/">Listed on Bottega Tesseract &#8599;</a>
       </div>
-      <div class="parts">
-        <div class="strips">
-          <figure><img src="img/classic_meters.jpg" width="1067" height="124" loading="lazy"
-            alt="Close-up of the machine's teal dot-matrix display: CREDITS 3,086, a small grid icon, WON 50 x1, BET 25 and WIN 50, each in its own framed window."></figure>
-          <figure><img src="img/classic_deck.jpg" width="1056" height="107" loading="lazy"
-            alt="Close-up of the button deck: BET minus, BET plus, AUTO 20, FAST and HELP in white, a bright yellow SPIN, and an orange CASH OUT."></figure>
-          <figure><img src="img/classic_blender.jpg" width="1600" height="600" loading="lazy"
-            alt="The same cabinet rendered in Blender with its reels and displays empty, standing between two other machines on a dark carpeted floor, lit from above."></figure>
-          <figcaption>The cabinet as it comes out of Blender, before the game draws its reels and displays onto it.</figcaption>
+    </div>
+  </section>
+
+  <!-- THE CABINET: the diegetic interface, and the real numbers inside it (the Owner,
+       2026-09-30). The RTP is Classic's `documented_rtp` in the game repo's
+       data/machines/floor_classic.json (0.9646 on 2026-09-30), measured by rtp_sim at
+       N = 400,000, which CI re-runs weekly (Mondays). Re-read all three before editing. -->
+  <section class="night" aria-labelledby="h-cabinet">
+    <div class="wrap">
+      <div class="sechead">
+        <div class="platehead"><span class="label">Plate 02 &middot; The cabinet</span>
+          <span class="credit"><span class="tag"><svg class="shape tw" aria-hidden="true"><use href="#s-tri-twin"/></svg>AI-assisted</span>
+          <span class="tag"><svg class="shape dash" aria-hidden="true"><use href="#s-tri-down"/></svg>by Claude</span></span></div>
+        <h2 id="h-cabinet">The machine is the interface</h2>
+        <div class="copy">
+          <p>Almost nothing floats over the game. The credits, the bet and the win are on the
+          machine's own display, and the jackpot ladder climbs the side of the cabinet. Every
+          button, lens and lamp is modelled and lit in 3D, the way a real cabinet is built.</p>
         </div>
       </div>
-      <aside class="plate rtp" aria-labelledby="rtp-what">
-        <div class="label">The real numbers</div>
-        <div class="figure">96.46%</div>
-        <div class="what" id="rtp-what">Return to player &middot; Classic, at the default bet</div>
-        <p>Re-measured every week by a test across 400,000 simulated spins, in a currency you
-        can't buy or cash out.</p>
-        <div class="verdict">Not a claim. A measurement.</div>
-      </aside>
-    </section>
-
-    <section class="two" aria-labelledby="h-machines">
-      <div><div class="label">The floor</div><h2 id="h-machines">The machines are people</h2></div>
-      <div class="copy">
-        <p>Every machine on the floor belongs to somebody. Ruby runs the Deluxe. The County
-        Fair cabinet came in off a truck. They have opinions about how you play, and they are
-        not shy about them.</p>
-        <p>You are not pulling a lever for money that does not exist. You are pulling it
-        because it is how she talks to you.</p>
+      <div class="cab">
+        <figure>
+          <img src="img/classic_floor.jpg" width="1600" height="1169" loading="lazy"
+            alt="A three-reel slot machine in 3D. Its reels show cherries, lemons, an orange, a bell and a gold coin, with the middle row lit. Glowing teal dot-matrix displays show the credits, bet and win, a column of jackpot meters climbs its left side, and a row of chunky lit buttons, a yellow SPIN among them, runs along its deck. A small capybara in a top hat sits on the ledge.">
+          <figcaption>Classic, on the floor. Its fruit art hasn't had its human pass yet.</figcaption>
+        </figure>
+        <aside class="plate" aria-labelledby="rtp-what">
+          <div class="label">The real numbers</div>
+          <div class="figure">96.46%</div>
+          <div class="what" id="rtp-what">Return to player &middot; Classic, at the default bet</div>
+          <p>Re-measured every week by a test across 400,000 simulated spins, in a currency you
+          can't buy or cash out.</p>
+          <div class="verdict">Not a claim. A measurement.</div>
+        </aside>
       </div>
-    </section>
-
-    <section class="two" aria-labelledby="h-file">
-      <div><div class="label">The card</div><h2 id="h-file">A casino that keeps a file on you</h2></div>
-      <div class="copy">
-        <p>The loyalty card has ten tiers and the perks are literal — valet, a room rate,
-        lounge access, a line you no longer wait in. It never tells you what it means. It does
-        not have to. Everyone in the building treats you differently once you have one.</p>
+      <div class="strips">
+        <figure><img src="img/classic_meters.jpg" width="1067" height="124" loading="lazy"
+          alt="Close-up of the machine's teal dot-matrix display: CREDITS 3,086, a small grid icon, WON 50 x1, BET 25 and WIN 50, each in its own framed window."></figure>
+        <figure><img src="img/classic_deck.jpg" width="1056" height="107" loading="lazy"
+          alt="Close-up of the button deck: BET minus, BET plus, AUTO 20, FAST and HELP in white, a bright yellow SPIN, and an orange CASH OUT."></figure>
+        <figure><img src="img/classic_blender.jpg" width="1600" height="600" loading="lazy"
+          alt="The same cabinet rendered in Blender with its reels and displays empty, standing between two other machines on a dark carpeted floor, lit from above."></figure>
+        <figcaption>The cabinet as it comes out of Blender, before the game draws its reels and displays onto it.</figcaption>
       </div>
-    </section>
-
-    <section class="two" aria-labelledby="h-paid">
-      <div><div class="label">The deal</div><h2 id="h-paid">The house has already been paid</h2></div>
-      <div class="copy">
-        <p>You bought the game. That is the entire transaction. There is no second currency,
-        no energy timer, no ad break and nothing to buy again, ever.</p>
-        <p>Which is why we can do something no free-to-play slot can afford to: publish the
-        real numbers, like the one above.</p>
+      <div class="credit">
+        <span class="wip">The hero render of Classic is made with AI tools; the close-ups and the bare cabinet are by Claude. Work in progress.</span>
+        <a href="https://bottega-tesseract.com/w/p58/">Hero render, listed on Bottega Tesseract &#8599;</a>
+        <a href="https://bottega-tesseract.com/w/p59/">Close-ups, listed &#8599;</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="two" aria-labelledby="h-repair">
-      <div><div class="label">Who made it</div><h2 id="h-repair">Made by someone who repairs these machines</h2></div>
+  <section aria-labelledby="h-do">
+    <div class="wrap">
+      <div class="label">The game</div>
+      <h2 id="h-do">What you actually do</h2>
+      <ul class="play">
+        <li>Slots that are hand-built machines, not reskins — each with its own paytable,
+        bonus, jackpot ladder and personality</li>
+        <li>Blackjack at a real table, with your bankroll at stake and no take-backs</li>
+        <li class="later">Craps, when the pit opens <span class="tag">Later</span></li>
+        <li>A story told in beats, between hands, by people who work here</li>
+        <li>An entourage you assemble, who show up on the floor and have things to say</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- THE DUN: the lab's Strip pass (milestone 2, 2026-10-02), on the page 2026-10-03.
+       The words are the 2026-09-29 post's plus one sentence of the Eye's about the
+       neighbours. Renders only, modelled with AI tools on real USGS terrain: no image
+       generation in these frames. The studio lists this set as p60. -->
+  <section class="night" aria-labelledby="h-dun">
+    <div class="wrap">
+      <div class="sechead">
+        <div class="platehead"><span class="label">Plate 03 &middot; The Dun</span>
+          <span class="credit"><span class="tag"><svg class="shape dash" aria-hidden="true"><use href="#s-tri-down"/></svg>by Claude</span></span></div>
+        <h2 id="h-dun">Why our casino faces east</h2>
+        <div class="copy">
+          <p>On the real terrain, the sun drops behind the western range 18 minutes before
+          sunset. Dusk arrivals see the Vulp against the last light, and the morning after, its
+          front takes the first sun. The Strip around it has nine neighbours, and none of them is
+          a real casino.</p>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="wide"><img src="img/dun_vulp_dusk.jpg" width="1600" height="600" loading="lazy"
+          alt="The Vulp's hotel tower at dusk, dark against a peach glow on the horizon, between lit neighbouring hotels, with palm silhouettes and red tail lights on the street below."></figure>
+        <figure><img src="img/dun_morning_after.jpg" width="1600" height="600" loading="lazy"
+          alt="The same tower the morning after under a clear blue sky, seen past a tall sandstone pillar and palms, with a low mission-style building and a small bell tower at right."></figure>
+        <figure><img src="img/dun_strip_dusk.jpg" width="1600" height="600" loading="lazy"
+          alt="The Strip at dusk from the median: a wide boulevard of traffic under date palms and lamp posts, lit hotel towers on both sides, and red tail lights running to the horizon."></figure>
+        <figure class="wide"><img src="img/dun_interchange.jpg" width="1600" height="600" loading="lazy"
+          alt="The Strip from the air at dusk: a freeway interchange in the foreground, and resort towers of many different shapes lit along the boulevard, with mountains behind."></figure>
+        <figure class="wide"><img src="img/dun_east_ridge.jpg" width="1600" height="600" loading="lazy"
+          alt="The whole city from the eastern ridge at sunset: a grid of houses stretching for miles to a thin line of resort towers, with the sun sitting just above the western range."></figure>
+      </div>
+      <div class="credit">
+        <span class="wip">Work in progress: modelled in 3D with AI tools on real USGS terrain, before its human pass. No image generation. Elevation data available from the U.S. Geological Survey, National Geospatial Program.</span>
+        <a href="https://bottega-tesseract.com/w/p60/">Listed on Bottega Tesseract &#8599;</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-repair">
+    <div class="wrap">
+      <div class="label">Who made it</div>
+      <h2 id="h-repair">Made by someone who repairs these machines</h2>
       <div class="note">
         <p>There is a 1963 Bally Money Honey in my house. It was the first slot machine that
         could pay you out without calling an attendant over, and it is the reason casino
@@ -345,74 +606,125 @@ footer .small{color:#8f829d;font-size:.84rem;margin-top:20px}
         are. If it feels like somebody cared about the hardware, that is why.</p>
         <div class="sign">— the developer</div>
       </div>
-    </section>
+      <div class="credit">
+        <span class="tag"><svg class="shape" aria-hidden="true"><use href="#s-circle"/></svg>Written by the developer</span>
+      </div>
+    </div>
+  </section>
 
-    <section class="two" aria-labelledby="h-do">
-      <div><div class="label">The game</div><h2 id="h-do">What you actually do</h2></div>
-      <ul class="play">
-        <li>Slots that are hand-built machines, not reskins — each with its own paytable,
-        bonus, jackpot ladder and personality</li>
-        <li>Blackjack at a real table, with your bankroll at stake and no take-backs</li>
-        <li class="later">Craps, when the pit opens</li>
-        <li>A story told in beats, between hands, by people who work here</li>
-        <li>An entourage you assemble, who show up on the floor and have things to say</li>
-      </ul>
-    </section>
-
-
-    <!-- SCREENSHOTS: hidden until the Marquee's set lands
-         (2026-09-22-choose-3-5-screenshots-for-the-l). Add one <figure> per image with
-         real alt text, then remove the `hidden` attribute. Never an empty grid. -->
-    <section aria-labelledby="h-shots" hidden>
+  <!-- SCREENSHOTS: hidden until the Marquee's set lands. Add one <figure> per image with
+       real alt text, then remove the `hidden` attribute. Never an empty grid. -->
+  <section aria-labelledby="h-shots" hidden>
+    <div class="wrap">
       <div class="label">The room</div>
       <h2 id="h-shots">On the floor</h2>
       <div class="shots"></div>
-    </section>
+    </div>
+  </section>
 
-    <section aria-labelledby="h-adult">
+  <section aria-labelledby="h-adult">
+    <div class="wrap">
       <div class="adult">
         <span class="badge" aria-hidden="true">Mature</span>
         <div>
           <h2 id="h-adult" style="margin-top:0">Made for grown-ups</h2>
           <div class="copy" style="margin-top:12px">
-            <p>Light sexual themes, simulated gambling and drug references. The gambling
-            uses a fictional currency you can't buy or cash out.</p>
+            <p>Light sexual themes, simulated gambling and drug references. Suggestive, never
+            explicit. The gambling uses a fictional currency you can't buy or cash out.</p>
           </div>
         </div>
       </div>
-    </section>
-
-  </div>
+    </div>
+  </section>
 </main>
 
+<!-- THE STUDIO'S FOOTER: the same doors, shapes and honesty labels as bottega-tesseract.com.
+     The door strip carries "the map" first and a marker for where you are. -->
 <footer>
-  <div class="wrap grid">
-    <div>
-      <div class="label" style="margin-bottom:10px">How the art is made</div>
-      <!-- Rewritten 2026-09-30 at the Owner's request, to match what the studio is now.
-           Each line is checked against the game repo: the art lane in CLAUDE.md (no raw AI
-           art ships; a human hand pass on every AI-made asset), the writer's terms, audio
-           made with tools, and the offline-by-construction decision. Keep it true. -->
-      <p>AI is a tool here, the way a brush is. The art is AI-assisted, and a person has
-      the final say on every piece.</p>
-      <p>The cabinets and the world outside are modelled in 3D with AI tools, then lit and
-      rendered. The desert is real terrain from public USGS data, and many surfaces are
-      textures made from the developer's own photographs. Characters and much of the 2D art
-      start as generated images and are edited, keyed and assembled into the finished
-      assets. <strong>Nothing generated ships raw:</strong> every AI-made piece gets a
-      human hand pass before release.</p>
-      <p>All audio is made with conventional tools, and no generative audio model is used
-      anywhere. The story's writer works by hand, and their prose is never processed by
-      AI.</p>
-      <p>No generative AI runs in the game. Nothing you do in it is sent anywhere.</p>
+  <div class="studio-band">
+    <div class="wrap">
+      <!-- A corner of the studio's map (bottega-tesseract.com): STUDIO in OFFICINA, with this game's
+           gold diamond tied to it. The tie exists on the studio's map as of the same release. -->
+      <a class="minimap" href="https://bottega-tesseract.com/" aria-describedby="mm-cap">
+        <svg class="mm" viewBox="0 0 380 176" role="img" aria-label="A corner of the studio's map: ARTE with triangles, SCRITTI with circles, and OFFICINA, the studio, with the large amber STUDIO diamond and a small gold diamond labelled VULPALAZZO tied to it by a line. You are here: Vulpalazzo.">
+          <text class="reg" x="8" y="16">ARTE</text>
+          <polygon class="dim" points="40,30 56,30 48,44"/><polygon class="dim" points="74,34 90,34 82,48"/><polygon class="dim" points="112,28 128,28 120,12"/>
+          <text class="reg" x="372" y="16" text-anchor="end">SCRITTI</text>
+          <circle class="dim" cx="300" cy="34" r="8"/><circle class="dim" cx="334" cy="44" r="8"/>
+          <line x1="8" y1="70" x2="372" y2="70" stroke="var(--b-line)" stroke-width="1"/>
+          <text class="reg" x="8" y="88">OFFICINA &middot; THE STUDIO</text>
+          <g class="a1"><polygon class="st-d" points="124,100 168,128 124,156 80,128"/><text class="lab" x="124" y="132" text-anchor="middle">STUDIO</text></g>
+          <line class="tie a2" x1="170" y1="128" x2="262" y2="134"/>
+          <g class="a3"><polygon class="vp-d" points="284,114 304,134 284,154 264,134"/><text class="vv" x="284" y="139" text-anchor="middle">V</text>
+          <text class="vl" x="284" y="170" text-anchor="middle">VULPALAZZO &middot; HERE</text></g>
+        </svg>
+        <span class="mmcap" id="mm-cap">The studio's map. Vulpalazzo is the small gold diamond tied to STUDIO. Diamond: the studio.</span>
+      </a>
+      <p><span class="k">A Bottega Tesseract game</span>Vulpalazzo is made by Bottega Tesseract, a small studio that makes games, textures, sound and tools.</p>
+      <a class="go" href="https://bottega-tesseract.com/studio/"><svg class="shape" aria-hidden="true"><use href="#s-diamond"/></svg>Visit the studio &#8599;</a>
     </div>
-    <div class="contact">
-      <div class="label" style="margin-bottom:4px">Contact</div>
-      <span>Press: <a href="mailto:press@vulpalazzo.com">press@vulpalazzo.com</a></span>
-      <span>Everything else: <a href="mailto:hello@vulpalazzo.com">hello@vulpalazzo.com</a></span>
-      <span><a href="https://bsky.app/profile/vulpalazzo.com" rel="me noopener">Bluesky</a>
-        &nbsp;·&nbsp; <a href="https://x.com/vulpalazzo" rel="me noopener">X</a></span>
-      <p class="small">© 2026 Bottega Systems. This site sets no cookies and runs no tracking.</p>
+  </div>
+  <nav class="doorstrip" aria-label="Bottega Tesseract, all pages">
+    <div class="wrap">
+      <a class="map" href="https://bottega-tesseract.com/"><svg class="shape" aria-hidden="true"><use href="#s-diamond"/></svg>The map</a>
+      <a href="https://bottega-tesseract.com/art/">Arte</a>
+      <a class="studio" href="https://bottega-tesseract.com/studio/">Studio</a>
+      <a href="https://bottega-tesseract.com/works/">Scritti</a>
+      <a href="https://bottega-tesseract.com/claude/">Claude</a>
+      <a href="https://bottega-tesseract.com/list/">List</a>
+      <span class="here" aria-current="page">here: Vulpalazzo</span>
+    </div>
+  </nav>
+  <div class="btfoot">
+    <div class="wrap btgrid">
+      <div>
+        <h2>How the art is made</h2>
+        <!-- Rewritten 2026-09-30 at the Owner's request. Each line is checked against the
+             game repo: the art lane in CLAUDE.md (no raw AI art ships; a human hand pass on
+             every AI-made asset), the writer's terms, audio made with tools, and the
+             offline-by-construction decision. Keep it true. -->
+        <p>AI is a tool here, the way a brush is. The art is AI-assisted, and a person has
+        the final say on every piece.</p>
+        <p>The cabinets and the world outside are modelled in 3D with AI tools, then lit and
+        rendered. The desert is real terrain from public USGS data, and many surfaces are
+        textures made from the developer's own photographs. Characters and much of the 2D art
+        start as generated images and are edited, keyed and assembled into the finished
+        assets. <strong>Nothing generated ships raw:</strong> every AI-made piece gets a
+        human hand pass before release.</p>
+        <ul class="process" aria-label="Where the art stands: capture, tool and generative steps are used; the hand pass is owed before release">
+          <li class="on">Capture</li>
+          <li class="on">Tool</li>
+          <li class="on">Generative</li>
+          <li class="off"><span>Hand: <b>owed</b>, before release</span></li>
+        </ul>
+        <p class="small">The studio's own steps. Filled square: used. Hollow, dashed: still to come.</p>
+        <p>All audio is made with conventional tools, and no generative audio model is used
+        anywhere. The story's writer works by hand, and their prose is never processed by
+        AI.</p>
+        <p>No generative AI runs in the game. Nothing you do in it is sent anywhere.</p>
+      </div>
+      <div>
+        <h2>Reading the shapes</h2>
+        <p class="small">They mean the same here as on the studio's map.</p>
+        <ul class="keylist">
+          <li><svg class="shape" aria-hidden="true"><use href="#s-tri-down"/></svg><span><b>Triangle:</b> art. Point down is 3D or sound, point up is 2D.</span></li>
+          <li><svg class="shape" aria-hidden="true"><use href="#s-circle"/></svg><span><b>Circle:</b> writing.</span></li>
+          <li><svg class="shape" aria-hidden="true"><use href="#s-diamond"/></svg><span><b>Diamond:</b> the studio.</span></li>
+          <li><svg class="shape dash" aria-hidden="true"><use href="#s-tri-down"/></svg><span><b>Dashed outline:</b> made by Claude.</span></li>
+          <li><svg class="shape tw" aria-hidden="true"><use href="#s-tri-twin"/></svg><span><b>Tether and dashed twin:</b> made together with AI.</span></li>
+        </ul>
+        <div class="contact">
+          <h2 style="margin-top:18px">Contact</h2>
+          <span>Press: <a href="mailto:press@vulpalazzo.com">press@vulpalazzo.com</a></span>
+          <span>Everything else: <a href="mailto:hello@vulpalazzo.com">hello@vulpalazzo.com</a></span>
+          <span><a href="https://bsky.app/profile/vulpalazzo.com" rel="me noopener">Bluesky</a>
+            &nbsp;&middot;&nbsp; <a href="https://x.com/vulpalazzo" rel="me noopener">X</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="wrap btbase">
+      <span><svg aria-hidden="true"><use href="#bt-mark"/></svg>&copy; 2026 Bottega Tesseract</span>
+      <span>This site sets no cookies and runs no tracking.</span>
     </div>
   </div>
 </footer>
