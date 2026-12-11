@@ -1,6 +1,7 @@
 # vulpalazzo.com
 
-The landing page for **Vulpalazzo**, a game by Bottega Systems. One static page,
+The landing page for **Vulpalazzo**, a game by Bottega Tesseract (the studio's name
+since 2026-12-11; it was Bottega Systems). One static page,
 served by GitHub Pages. No build step, no framework, no cookies, no tracking.
 
 **Treat this repository as public, whatever its setting says** — everything in it
@@ -35,6 +36,36 @@ It was approved on 2026-09-22 as a one-off, with bounds. They are the scope:
 
 **If it ever needs to grow past one page, that is the day it gets its own seat.**
 
+## How the page is framed by the studio *(overhaul, 2026-12-11)*
+
+The page keeps its own casino identity (velvet and gold, Cinzel and Barlow) and wears the
+studio's frame, so it reads as **a Bottega Tesseract game** without becoming a page of
+bottega-tesseract.com. **Still one static page, none of the rules above changed.**
+
+- **The frame is the studio's, in its own mono type and shapes:** a top strip (studio
+  mark, `Games / Vulpalazzo`, doors), a credit chip on each plate, a map card, a door
+  strip, and the process strip. Triangle = art, circle = writing, diamond = the studio,
+  dashed outline = by Claude, tether and dashed twin = made together with AI. They mean
+  the same on both sites; keep them in step with the studio's map.
+- **The first screen is the game:** the entrance render, the fox mark, the wordmark, and
+  an "At a glance" work record (Status, Work, Rating, Money, Art) in plain words.
+  "Coming to Steam" is a dashed status chip, not a button.
+- **Plates 01 to 03** (the Vulp, the cabinet, the Dun) each carry their credit chip and a
+  link to their page on the studio's site (`/w/p61/`, `/w/p58/` and `/w/p59/`, `/w/p60/`).
+- **The art-process strip shows the Hand step hollow and dashed, "owed, before release".**
+  *Wording to be confirmed by the Owner.* The day a piece gets its human pass, the strip
+  and the "Art" row change with it.
+- **The map card** (above the footer) says a gold Vulpalazzo diamond is tied to STUDIO on
+  the studio's map. **That is true only once the studio site's matching change is
+  deployed** (a `V` diamond tied to STUDIO on its home map, and `/studio/` linking here).
+  Deploy the two together, or cut the card's caption.
+- **Light theme:** ivory, deep plum ink and deep gold; the studio's frame goes to its
+  blueprint. The hero and the plates stay dark glass by design.
+- **Tap targets are 44 px everywhere**, and the page has no script.
+- **`og.png` is regenerated** for the new name: the fox mark, the wordmark, "A Bottega
+  Tesseract game", the hook line and "Coming to Steam", 1200 x 630, in the game's own
+  Cinzel and Barlow Condensed, with a thin cyan rule on top.
+
 ## Three things on the page that can go stale
 
 - **`96.46%`**: Classic's return to player at the default bet, `documented_rtp` in the
@@ -57,8 +88,9 @@ hidden until real ones exist — an empty grid is worse than none. When the Marq
 set lands: put the images in `shots/`, add one `<figure>` per image **with real alt
 text**, remove `hidden`.
 
-**The link-preview card is `og.png`** (1200×630): the fox mark, the wordmark and
-the approved hook line, drawn with the game's own Cinzel and Barlow files. A
+**The link-preview card is `og.png`** (1200×630): the fox mark, the wordmark, the
+approved hook line and "A Bottega Tesseract game", drawn with the game's own Cinzel and
+Barlow files. A
 screenshot can replace it later; keep it 1200×630 and keep its `og:image:alt` true.
 
 **"Coming to Steam" is deliberately not a button** — it did nothing, so it no
@@ -76,7 +108,8 @@ only.
 
 GitHub Pages from `main`, root folder, custom domain `vulpalazzo.com` (the `CNAME`
 file). DNS at Namecheap: four A records on `@` to GitHub's Pages addresses, and a
-`www` CNAME to `bottega-systems.github.io`. **The MX, SPF, DKIM and DMARC records
+`www` CNAME to `bottega-systems.github.io` (the GitHub organisation keeps its old
+name; only the studio's public name changed). **The MX, SPF, DKIM and DMARC records
 belong to the company's email and must never be touched when changing the site.**
 
-© 2026 Bottega Systems. The site's content is not open source.
+© 2026 Bottega Tesseract. The site's content is not open source.
